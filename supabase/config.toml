@@ -1,0 +1,4 @@
+project_id = "smzlvdbbhmiztadoceet"
+
+[functions.create-payment]
+verify_jwt = false

@@ -1,0 +1,285 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm pastel palette */
+    --background: 150 30% 98%;
+    --foreground: 200 25% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 200 25% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 25% 20%;
+
+    /* Sage green primary */
+    --primary: 158 45% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Soft coral secondary */
+    --secondary: 15 80% 85%;
+    --secondary-foreground: 15 50% 30%;
+
+    /* Sky blue accent */
+    --accent: 200 70% 85%;
+    --accent-foreground: 200 50% 25%;
+
+    --muted: 150 20% 94%;
+    --muted-foreground: 200 15% 50%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 150 25% 88%;
+    --input: 150 25% 88%;
+    --ring: 158 45% 45%;
+
+    --radius: 1rem;
+
+    /* Custom colors for Bonded */
+    --sage: 158 45% 45%;
+    --sage-light: 158 50% 90%;
+    --coral: 15 80% 70%;
+    --coral-light: 15 85% 92%;
+    --sky: 200 70% 65%;
+    --sky-light: 200 75% 92%;
+    --lavender: 270 50% 75%;
+    --lavender-light: 270 60% 94%;
+    --peach: 25 85% 75%;
+    --peach-light: 25 90% 94%;
+    --mint: 160 50% 75%;
+    --mint-light: 160 55% 94%;
+
+    /* Gradient definitions */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--sage-light)) 0%, hsl(var(--sky-light)) 50%, hsl(var(--coral-light)) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100% / 0.9) 0%, hsl(0 0% 100% / 0.7) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(var(--sage)) 0%, hsl(160 50% 50%) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(var(--coral)) 0%, hsl(var(--peach)) 100%);
+    --gradient-cool: linear-gradient(135deg, hsl(var(--sky)) 0%, hsl(var(--lavender)) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -2px hsl(var(--sage) / 0.15);
+    --shadow-card: 0 8px 30px -4px hsl(var(--sage) / 0.12);
+    --shadow-float: 0 20px 60px -10px hsl(var(--sage) / 0.2);
+    --shadow-glow: 0 0 40px hsl(var(--sage) / 0.3);
+
+    /* Context group colors for relationship map */
+    --romantic: 340 70% 60%;
+    --family: 200 70% 55%;
+    --friend: 158 50% 50%;
+    --work: 45 80% 55%;
+    --ex: 270 40% 60%;
+    --other: 200 20% 60%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 200 25% 10%;
+    --foreground: 150 20% 95%;
+
+    --card: 200 20% 14%;
+    --card-foreground: 150 20% 95%;
+
+    --popover: 200 20% 14%;
+    --popover-foreground: 150 20% 95%;
+
+    --primary: 158 45% 55%;
+    --primary-foreground: 200 25% 10%;
+
+    --secondary: 15 60% 25%;
+    --secondary-foreground: 15 80% 90%;
+
+    --accent: 200 50% 25%;
+    --accent-foreground: 200 70% 90%;
+
+    --muted: 200 20% 18%;
+    --muted-foreground: 200 15% 60%;
+
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 20% 20%;
+    --input: 200 20% 20%;
+    --ring: 158 45% 55%;
+
+    --sage-light: 158 30% 20%;
+    --coral-light: 15 40% 20%;
+    --sky-light: 200 40% 20%;
+    --lavender-light: 270 30% 20%;
+    --peach-light: 25 40% 20%;
+    --mint-light: 160 30% 20%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(var(--sage-light)) 0%, hsl(var(--sky-light)) 50%, hsl(var(--coral-light)) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(200 20% 16% / 0.9) 0%, hsl(200 20% 14% / 0.7) 100%);
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/80 dark:bg-card/80 backdrop-blur-xl border border-white/50 dark:border-white/10 shadow-card rounded-2xl;
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-warm {
+    background: var(--gradient-warm);
+  }
+
+  .gradient-cool {
+    background: var(--gradient-cool);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: float 6s ease-in-out infinite 2s;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 3s ease-in-out infinite;
+  }
+
+  .animate-orbit {
+    animation: orbit 20s linear infinite;
+  }
+
+  .animate-orbit-reverse {
+    animation: orbit 25s linear infinite reverse;
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.6s ease-out forwards;
+  }
+}
+
+@layer utilities {
+  .context-romantic {
+    @apply bg-pink-100 dark:bg-pink-900/30 text-pink-700 dark:text-pink-300 border-pink-200 dark:border-pink-700;
+  }
+
+  .context-family {
+    @apply bg-sky-100 dark:bg-sky-900/30 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-700;
+  }
+
+  .context-friend {
+    @apply bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-700;
+  }
+
+  .context-work {
+    @apply bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-700;
+  }
+
+  .context-ex {
+    @apply bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-700;
+  }
+
+  .context-other {
+    @apply bg-slate-100 dark:bg-slate-900/30 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes orbit {
+  from {
+    transform: rotate(0deg) translateX(120px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(120px) rotate(-360deg);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-muted/50 rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/30 transition-colors;
+}
